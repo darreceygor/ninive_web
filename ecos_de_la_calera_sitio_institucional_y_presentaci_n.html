@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecos de La Calera — El pulso de la piedra y el vapor | Sierras Bayas</title>
+  <meta name="description" content="Archivo Histórico Digital y Centro de Interpretación Comunitario de La Calera 1888 en Sierras Bayas, Olavarría." />
+
+  <!-- Google Fonts: Merriweather / Playfair Display para títulos editoriales + Plus Jakarta Sans para lectura institucional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            caliza: {
+              50: '#FAF8F5',
+              100: '#F5F2EB', // Crema cálido piedra caliza
+              200: '#E8E2D5',
+              300: '#D5CBB8',
+              400: '#B8AA92',
+            },
+            pizarra: {
+              700: '#2E3338',
+              800: '#23272B',
+              900: '#1C1F22', // Carbón industrial
+              950: '#131517',
+            },
+            oxido: {
+              400: '#D47654',
+              500: '#B85D3B', // Óxido / Terracota ladrillo refractario
+              600: '#9A4A2C',
+              700: '#7D3B22',
+            },
+            serrano: {
+              400: '#647B69',
+              500: '#4A5D4E', // Verde serrano / Oliva
+              600: '#3B4B3F',
+              700: '#2D3A30',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Merriweather"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y utilidades de animación */
+    body {
+      background-color: #F5F2EB;
+      color: #1C1F22;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil tipo piedra caliza / papel de archivo */
+    .bg-stone-texture {
+      background-image: radial-gradient(rgba(28, 31, 34, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .bg-dark-grid {
+      background-image: 
+        linear-gradient(to right, rgba(245, 242, 235, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 242, 235, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Animaciones de revelado al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
+    .reveal-delay-4 { transition-delay: 400ms; }
+
+    /* Animación de vapor / humo ascendente en la ilustración SVG */
+    @keyframes floatSteam {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.15;
+      }
+      50% {
+        transform: translateY(-14px) scale(1.06);
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-28px) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    .steam-1 { animation: floatSteam 5s ease-in-out infinite; }
+    .steam-2 { animation: floatSteam 6.5s ease-in-out infinite 1.5s; }
+    .steam-3 { animation: floatSteam 5.8s ease-in-out infinite 3s; }
+
+    /* Pulso suave en indicador */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #B85D3B;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Enlace activo en navegación */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #B85D3B;
+      transition: width 0.3s ease;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #B85D3B;
+      font-weight: 600;
+    }
+
+    /* Transiciones de pestañas/filtros */
+    .tab-btn.active {
+      background-color: #1C1F22;
+      color: #F5F2EB;
+      border-color: #1C1F22;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-oxido-500 selection:text-white">
+
+  <!-- Barra de progreso de lectura superior -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-oxido-500 via-oxido-400 to-serrano-500 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVEGACIÓN INSTITUCIONAL FIJA (STICKY HEADER)                         -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-caliza-100/90 backdrop-blur-md border-b border-caliza-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Marca / Escudo Institucional -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-pizarra-900 text-caliza-100 flex items-center justify-center shadow-sm group-hover:bg-oxido-500 transition-colors">
+            <!-- Icono geométrico Horno de Cal -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 21h16M6 21V9l3-5h6l3 5v12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 4V2m4 2V2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-lg tracking-tight text-pizarra-900 block leading-none">
+              Ecos de La Calera
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-serrano-600 font-semibold mt-1 block">
+              La Calera 1888 · Sierras Bayas
+            </span>
+          </div>
+        </a>
+
+        <!-- Enlaces de navegación (Escritorio) -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-pizarra-700" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link active py-1 transition-colors">Inicio</a>
+          <a href="#historia" class="nav-link py-1 transition-colors">Sitio e Historia</a>
+          <a href="#proyecto" class="nav-link py-1 transition-colors">Ejes del Proyecto</a>
+          <a href="#ninive" class="nav-link py-1 transition-colors">Archivo NÍNIVE</a>
+          <a href="#comunidad" class="nav-link py-1 transition-colors">Impacto y Comunidad</a>
+        </nav>
+
+        <!-- Acciones derecha -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="openPresentationHelp()" title="Modo Presentación / Atajos de teclado" class="px-3 py-2 rounded-lg text-xs font-medium text-pizarra-700 hover:bg-caliza-200 transition-colors flex items-center gap-1.5 border border-caliza-300">
+            <svg class="w-4 h-4 text-oxido-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+            </svg>
+            <span>Guía Expo</span>
+          </button>
+          <button onclick="openContactModal()" class="px-4 py-2.5 rounded-xl bg-pizarra-900 hover:bg-oxido-500 text-caliza-100 text-sm font-semibold transition-all shadow-sm hover:shadow">
+            Visitas y Contacto
+          </button>
+        </div>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-pizarra-900 hover:bg-caliza-200 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-caliza-100 border-b border-caliza-300 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-pizarra-900 hover:bg-caliza-200">Inicio</a>
+      <a href="#historia" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-pizarra-900 hover:bg-caliza-200">Sitio e Historia (1888)</a>
+      <a href="#proyecto" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-pizarra-900 hover:bg-caliza-200">Ejes de Intervención</a>
+      <a href="#ninive" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-pizarra-900 hover:bg-caliza-200">Plataforma NÍNIVE & ISAD(G)</a>
+      <a href="#comunidad" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-pizarra-900 hover:bg-caliza-200">Impacto y Comunidad</a>
+      <div class="pt-3 border-t border-caliza-300 flex gap-2">
+        <button onclick="openContactModal()" class="w-full py-3 rounded-xl bg-oxido-500 text-white font-semibold text-sm text-center">
+          Agendar Visita / Contacto
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO SECTION (PORTADA INSTITUCIONAL)                               -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative min-h-screen pt-28 pb-20 lg:pt-36 lg:pb-28 flex items-center bg-pizarra-900 text-caliza-100 bg-dark-grid overflow-hidden">
+    <!-- Resplandores ambientales sutiles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-oxido-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-serrano-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Columna izquierda: Narrativa Institucional -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pizarra-800 border border-caliza-100/15 text-xs sm:text-sm font-medium text-caliza-200 reveal">
+            <span class="relative flex h-2.5 w-2.5 pulse-ring">
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-oxido-500"></span>
+            </span>
+            <span>Patrimonio Industrial y Memoria Obrera · Sierras Bayas, Olavarría</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-caliza-50 leading-[1.08] reveal reveal-delay-1">
+            Ecos de <span class="text-oxido-400 italic font-bold">La Calera</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl lg:text-2xl text-caliza-200 font-light leading-relaxed max-w-2xl reveal reveal-delay-2">
+            <strong class="font-semibold text-caliza-50">El pulso de la piedra y el vapor</strong> — Archivo Histórico Digital y Centro de Interpretación Comunitario de <span class="underline decoration-oxido-500 decoration-2 underline-offset-4">La Calera 1888</span>.
+          </p>
+
+          <p class="text-sm sm:text-base text-caliza-300/90 leading-relaxed max-w-xl reveal reveal-delay-2">
+            Una iniciativa de rescate documental, mediación cultural y soberanía tecnológica nacida desde la comunidad de Sierras Bayas para preservar la historia de los hornos caleros que forjaron la identidad de Olavarría y el desarrollo de la provincia de Buenos Aires.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 reveal reveal-delay-3">
+            <a href="#proyecto" class="px-7 py-4 rounded-xl bg-oxido-500 hover:bg-oxido-600 text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-oxido-500/25 flex items-center gap-2.5 group">
+              <span>Explorar el Proyecto</span>
+              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#ninive" class="px-7 py-4 rounded-xl bg-pizarra-800 hover:bg-pizarra-700 text-caliza-100 border border-caliza-100/20 font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-serrano-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span>Ver Catálogo ISAD(G)</span>
+            </a>
+          </div>
+
+          <!-- Metadatos institucionales rápidos -->
+          <div class="pt-6 border-t border-caliza-100/10 grid grid-cols-3 gap-4 max-w-lg reveal reveal-delay-4">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-caliza-400 block">Sitio Histórico</span>
+              <span class="font-serif font-bold text-base sm:text-lg text-caliza-100">Fundación 1888</span>
+            </div>
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-caliza-400 block">Estándar</span>
+              <span class="font-serif font-bold text-base sm:text-lg text-caliza-100">Norma ISAD(G)</span>
+            </div>
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-caliza-400 block">Sistema</span>
+              <span class="font-serif font-bold text-base sm:text-lg text-oxido-400">NÍNIVE Offline</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Ilustración SVG Arquitectónica Minimalista de los Hornos Históricos -->
+        <div class="lg:col-span-5 reveal reveal-delay-2" id="hero-parallax">
+          <div class="relative rounded-3xl bg-gradient-to-b from-pizarra-800 to-pizarra-950 border border-caliza-100/15 p-6 sm:p-8 shadow-2xl">
+            <!-- Etiqueta técnica superior tipo plano -->
+            <div class="flex items-center justify-between text-xs font-mono text-caliza-400 pb-4 border-b border-caliza-100/10">
+              <span>PLANO DE SITIO · ELEVACIÓN SUR</span>
+              <span class="text-oxido-400">36°56'S 60°09'O</span>
+            </div>
+
+            <!-- Ilustración SVG Geométrica de Sierras Bayas y los Hornos de Cal -->
+            <div class="my-4">
+              <svg viewBox="0 0 460 340" class="w-full h-auto" role="img" aria-label="Ilustración arquitectónica de los hornos de La Calera 1888 frente a las sierras">
+                <defs>
+                  <linearGradient id="sierraGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4A5D4E" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#1C1F22" stop-opacity="0.1" />
+                  </linearGradient>
+                  <linearGradient id="hornoWall" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#D5CBB8" />
+                    <stop offset="55%" stop-color="#B8AA92" />
+                    <stop offset="100%" stop-color="#8E816C" />
+                  </linearGradient>
+                  <linearGradient id="brickAccent" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D47654" />
+                    <stop offset="100%" stop-color="#9A4A2C" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Líneas de cota arquitectónicas -->
+                <line x1="20" y1="45" x2="440" y2="45" stroke="#F5F2EB" stroke-opacity="0.08" stroke-dasharray="4 4" />
+                <line x1="20" y1="120" x2="440" y2="120" stroke="#F5F2EB" stroke-opacity="0.08" stroke-dasharray="4 4" />
+                <line x1="20" y1="200" x2="440" y2="200" stroke="#F5F2EB" stroke-opacity="0.08" stroke-dasharray="4 4" />
+
+                <!-- Perfil de Sierras Bayas (Cerros de piedra caliza y dolomita) -->
+                <path d="M10 285 L85 165 L155 205 L245 125 L345 185 L410 150 L450 285 Z" fill="url(#sierraGrad)" />
+                <path d="M10 285 L85 165 L155 205 L245 125 L345 185 L410 150" fill="none" stroke="#647B69" stroke-width="1.5" stroke-opacity="0.6" />
+
+                <!-- Vapor / Humo ascendente animado -->
+                <g fill="#F5F2EB">
+                  <circle class="steam-1" cx="155" cy="92" r="10" />
+                  <circle class="steam-2" cx="163" cy="76" r="14" />
+                  <circle class="steam-3" cx="290" cy="82" r="11" />
+                  <circle class="steam-1" cx="298" cy="64" r="15" />
+                </g>
+
+                <!-- Horno Principal Izquierdo (Estructura troncocónica de mampostería de piedra) -->
+                <polygon points="105,285 125,115 185,115 205,285" fill="url(#hornoWall)" />
+                <!-- Coronamiento de ladrillo refractario -->
+                <rect x="122" y="105" width="66" height="12" rx="2" fill="url(#brickAccent)" />
+                <!-- Boca de carga / arco inferior -->
+                <path d="M137 285 L137 242 A18 18 0 0 1 173 242 L173 285 Z" fill="#1C1F22" />
+                <path d="M134 285 L134 242 A21 21 0 0 1 176 242 L176 285" fill="none" stroke="#B85D3B" stroke-width="3" />
+                <!-- Zunchos metálicos de refuerzo -->
+                <line x1="120" y1="155" x2="190" y2="155" stroke="#1C1F22" stroke-width="2.5" stroke-opacity="0.7" />
+                <line x1="114" y1="205" x2="196" y2="205" stroke="#1C1F22" stroke-width="2.5" stroke-opacity="0.7" />
+
+                <!-- Horno Gemelo Derecho -->
+                <polygon points="235,285 257,102 323,102 345,285" fill="url(#hornoWall)" />
+                <rect x="253" y="92" width="74" height="12" rx="2" fill="url(#brickAccent)" />
+                <!-- Boca de descarga -->
+                <path d="M270 285 L270 238 A20 20 0 0 1 310 238 L310 285 Z" fill="#1C1F22" />
+                <path d="M267 285 L267 238 A23 23 0 0 1 313 238 L313 285" fill="none" stroke="#B85D3B" stroke-width="3" />
+                <!-- Zunchos metálicos -->
+                <line x1="251" y1="145" x2="329" y2="145" stroke="#1C1F22" stroke-width="2.5" stroke-opacity="0.7" />
+                <line x1="244" y1="198" x2="336" y2="198" stroke="#1C1F22" stroke-width="2.5" stroke-opacity="0.7" />
+
+                <!-- Pasarela superior de carga de piedra caliza -->
+                <rect x="115" y="101" width="220" height="4" fill="#F5F2EB" fill-opacity="0.85" />
+                <line x1="115" y1="95" x2="335" y2="95" stroke="#F5F2EB" stroke-width="1" stroke-opacity="0.5" />
+
+                <!-- Rieles de vagonetas Decauville / Ferrocarril en primer plano -->
+                <line x1="25" y1="286" x2="435" y2="286" stroke="#F5F2EB" stroke-width="3" />
+                <line x1="25" y1="294" x2="435" y2="294" stroke="#B85D3B" stroke-width="2" />
+                <!-- Durmientes -->
+                <g stroke="#8E816C" stroke-width="3">
+                  <line x1="55" y1="286" x2="50" y2="298" />
+                  <line x1="95" y1="286" x2="90" y2="298" />
+                  <line x1="135" y1="286" x2="130" y2="298" />
+                  <line x1="175" y1="286" x2="170" y2="298" />
+                  <line x1="215" y1="286" x2="210" y2="298" />
+                  <line x1="255" y1="286" x2="250" y2="298" />
+                  <line x1="295" y1="286" x2="290" y2="298" />
+                  <line x1="335" y1="286" x2="330" y2="298" />
+                  <line x1="375" y1="286" x2="370" y2="298" />
+                </g>
+
+                <!-- Etiquetas técnicas dentro del gráfico -->
+                <text x="45" y="138" fill="#D5CBB8" font-family="JetBrains Mono, monospace" font-size="9">HORNOS DE CAL</text>
+                <text x="45" y="150" fill="#B85D3B" font-family="JetBrains Mono, monospace" font-size="9">EST. 1888</text>
+                <text x="355" y="272" fill="#D5CBB8" font-family="JetBrains Mono, monospace" font-size="9">VÍA DE CARGA</text>
+              </svg>
+            </div>
+
+            <!-- Pie de tarjeta técnica -->
+            <div class="pt-4 border-t border-caliza-100/10 flex items-center justify-between text-xs text-caliza-300">
+              <span>Conjunto Industrial La Calera 1888</span>
+              <span class="px-2.5 py-1 rounded-md bg-serrano-500/30 text-caliza-100 font-medium">Patrimonio Vivo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador de desplazamiento hacia abajo -->
+      <div class="mt-14 flex justify-center">
+        <a href="#historia" aria-label="Desplazarse hacia abajo" class="inline-flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-caliza-400 hover:text-caliza-100 transition-colors">
+          <span>Descubrir la historia</span>
+          <svg class="w-5 h-5 animate-bounce text-oxido-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. IDENTIDAD E HISTORIA (EL SITIO PATRIMONIAL)                        -->
+  <!-- ===================================================================== -->
+  <section id="historia" class="py-20 lg:py-28 bg-caliza-100 bg-stone-texture border-b border-caliza-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado de sección -->
+      <div class="max-w-3xl mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-oxido-600 font-semibold mb-3">
+          <span class="w-8 h-[2px] bg-oxido-500"></span>
+          <span>01 · Identidad e Historia del Sitio</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-pizarra-900 leading-tight">
+          La Calera 1888: cuna del trabajo de la piedra y la cal en Sierras Bayas
+        </h2>
+        <p class="mt-5 text-base sm:text-lg text-pizarra-700 leading-relaxed">
+          Enclavada en el corazón del sistema serrano de Tandilia, <strong>La Calera 1888</strong> representa uno de los testimonios más antiguos y significativos de la industria calera argentina. Levantada por inmigrantes picapedreros, caleros y ferroviarios, sus hornos abastecieron la construcción de ciudades enteras en Buenos Aires y dieron origen a la identidad comunitaria de Sierras Bayas.
+        </p>
+      </div>
+
+      <!-- Línea de Tiempo Interactiva / Tarjetas Cronológicas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Hito 1: 1888 -->
+        <article class="group relative bg-caliza-50 rounded-2xl p-7 border border-caliza-300 hover:border-oxido-500 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between reveal reveal-delay-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-lg bg-pizarra-900 text-caliza-100 font-mono text-sm font-bold">
+                1888
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-oxido-600">Origen</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-pizarra-900 mb-3 group-hover:text-oxido-600 transition-colors">
+              Fundación y Auge de los Hornos
+            </h3>
+            <p class="text-sm text-pizarra-700 leading-relaxed">
+              Inmigrantes europeos y trabajadores criollos erigen los hornos de piedra y ladrillo refractario aprovechando las ricas canteras de caliza y dolomita de Sierras Bayas, articulados con la expansión del Ferrocarril Sud.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-caliza-200 flex items-center gap-2 text-xs font-medium text-serrano-600">
+            <span class="w-2 h-2 rounded-full bg-oxido-500"></span>
+            <span>Motor industrial de Olavarría</span>
+          </div>
+        </article>
+
+        <!-- Hito 2: Siglo XX -->
+        <article class="group relative bg-caliza-50 rounded-2xl p-7 border border-caliza-300 hover:border-oxido-500 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between reveal reveal-delay-2">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-lg bg-serrano-600 text-caliza-100 font-mono text-sm font-bold">
+                SIGLO XX
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-serrano-600">Comunidad</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-pizarra-900 mb-3 group-hover:text-oxido-600 transition-colors">
+              Cultura Obrera y Vida Serrana
+            </h3>
+            <p class="text-sm text-pizarra-700 leading-relaxed">
+              El ritmo continuo del fuego, el vapor y las vagonetas marca la vida cotidiana del pueblo. Se consolidan barrios obreros, clubes, bibliotecas populares y una fuerte cultura solidaria forjada alrededor del oficio calero.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-caliza-200 flex items-center gap-2 text-xs font-medium text-serrano-600">
+            <span class="w-2 h-2 rounded-full bg-serrano-500"></span>
+            <span>Identidad y memoria colectiva</span>
+          </div>
+        </article>
+
+        <!-- Hito 3: Crisis y Abandono -->
+        <article class="group relative bg-caliza-50 rounded-2xl p-7 border border-caliza-300 hover:border-oxido-500 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between reveal reveal-delay-3">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-lg bg-pizarra-700 text-caliza-100 font-mono text-sm font-bold">
+                TRANSICIÓN
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-pizarra-700">Resiliencia</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-pizarra-900 mb-3 group-hover:text-oxido-600 transition-colors">
+              Cese Productivo y Riesgo de Olvido
+            </h3>
+            <p class="text-sm text-pizarra-700 leading-relaxed">
+              Con la reconversión tecnológica de las grandes cementeras y el cierre de las plantas históricas, las estructuras quedaron en silencio. Documentos, fotografías y relatos familiares corrían el riesgo de dispersarse.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-caliza-200 flex items-center gap-2 text-xs font-medium text-serrano-600">
+            <span class="w-2 h-2 rounded-full bg-pizarra-700"></span>
+            <span>Urgencia de preservación patrimonial</span>
+          </div>
+        </article>
+
+        <!-- Hito 4: Actualidad -->
+        <article class="group relative bg-pizarra-900 text-caliza-100 rounded-2xl p-7 border border-oxido-500/60 shadow-lg flex flex-col justify-between reveal reveal-delay-4">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-lg bg-oxido-500 text-white font-mono text-sm font-bold">
+                HOY
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-oxido-400">Activación</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-caliza-50 mb-3">
+              Recuperación y Archivo Comunitario
+            </h3>
+            <p class="text-sm text-caliza-300 leading-relaxed">
+              Liderado por vecinos y referentes locales como <strong class="text-caliza-100">Cecilia Alves</strong>, junto a la articulación académica e innovación digital, el predio renace como espacio de memoria viva, archivo histórico accesible y encuentro cultural.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-caliza-100/15 flex items-center gap-2 text-xs font-medium text-oxido-400">
+            <span class="w-2 h-2 rounded-full bg-oxido-400 animate-pulse"></span>
+            <span>Ecos de La Calera en marcha</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. EL PROYECTO DE INTERVENCIÓN CULTURAL (EJES ESTRATÉGICOS)           -->
+  <!-- ===================================================================== -->
+  <section id="proyecto" class="py-20 lg:py-28 bg-caliza-50 border-b border-caliza-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 reveal">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-serrano-600 font-semibold mb-3">
+            <span class="w-8 h-[2px] bg-serrano-500"></span>
+            <span>02 · Proyecto de Intervención Cultural</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-pizarra-900 leading-tight">
+            Cuatro pilares para activar la memoria obrera e industrial
+          </h2>
+        </div>
+        <p class="text-base text-pizarra-700 max-w-md leading-relaxed">
+          Combinamos rigor archivístico internacional, desarrollo de software libre local-first y mediación territorial para que el patrimonio pertenezca realmente a su comunidad.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de 4 Pilares Estratégicos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Pilar 1 -->
+        <div class="bg-caliza-100 rounded-3xl p-8 sm:p-10 border border-caliza-300/90 hover:border-oxido-500/60 transition-all duration-300 shadow-sm hover:shadow-md reveal reveal-delay-1">
+          <div class="w-14 h-14 rounded-2xl bg-oxido-500/15 text-oxido-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold text-oxido-600 bg-oxido-500/10 px-2.5 py-1 rounded">PILAR I</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pizarra-700">Rigor Archivístico</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-pizarra-900 mb-3">
+            Preservación Documental (Norma ISAD(G))
+          </h3>
+          <p class="text-pizarra-700 text-sm sm:text-base leading-relaxed mb-5">
+            Inventario, digitalización y catalogación multinivel bajo la <strong>Norma Internacional General de Descripción Archivística ISAD(G)</strong>. Resguardamos fotografías familiares, planos técnicos, libros de jornales, herramientas y testimonios orales.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-pizarra-800 font-medium">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Trazabilidad y codificación única por fondo y serie</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Conservación preventiva en soporte físico y digital</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="bg-caliza-100 rounded-3xl p-8 sm:p-10 border border-caliza-300/90 hover:border-oxido-500/60 transition-all duration-300 shadow-sm hover:shadow-md reveal reveal-delay-2">
+          <div class="w-14 h-14 rounded-2xl bg-pizarra-900 text-caliza-100 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold text-pizarra-900 bg-caliza-300/70 px-2.5 py-1 rounded">PILAR II</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pizarra-700">Soberanía Tecnológica</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-pizarra-900 mb-3">
+            NÍNIVE — Archivo Digital Offline
+          </h3>
+          <p class="text-pizarra-700 text-sm sm:text-base leading-relaxed mb-5">
+            Software de gestión patrimonial diseñado a medida con arquitectura <strong>local-first</strong>. Permite consultar, cargar y administrar el archivo completo sin conexión a internet, sin servidores externos costosos ni suscripciones mensuales.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-pizarra-800 font-medium">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Autonomía total para instituciones culturales locales</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Interfaz intuitiva replicable en otros sitios patrimoniales</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="bg-caliza-100 rounded-3xl p-8 sm:p-10 border border-caliza-300/90 hover:border-oxido-500/60 transition-all duration-300 shadow-sm hover:shadow-md reveal reveal-delay-3">
+          <div class="w-14 h-14 rounded-2xl bg-serrano-500/15 text-serrano-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold text-serrano-700 bg-serrano-500/15 px-2.5 py-1 rounded">PILAR III</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pizarra-700">Experiencia Sensorial</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-pizarra-900 mb-3">
+            Mediación e Interpretación Comunitaria
+          </h3>
+          <p class="text-pizarra-700 text-sm sm:text-base leading-relaxed mb-5">
+            Transformamos el predio en un <strong>Centro de Interpretación a cielo abierto</strong>. Mediante recorridos guiados, señalética accesible y paisajes sonoros que evocan <em>"el pulso de la piedra y el vapor"</em>, los visitantes viven la historia en primera persona.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-pizarra-800 font-medium">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Narrativa sonora con voces de antiguos trabajadores</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Apropiación vecinal y talleres de historia oral</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="bg-caliza-100 rounded-3xl p-8 sm:p-10 border border-caliza-300/90 hover:border-oxido-500/60 transition-all duration-300 shadow-sm hover:shadow-md reveal reveal-delay-4">
+          <div class="w-14 h-14 rounded-2xl bg-oxido-500/15 text-oxido-600 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold text-oxido-600 bg-oxido-500/10 px-2.5 py-1 rounded">PILAR IV</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pizarra-700">Desarrollo Local</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-pizarra-900 mb-3">
+            Accesibilidad, Educación y Turismo Cultural
+          </h3>
+          <p class="text-pizarra-700 text-sm sm:text-base leading-relaxed mb-5">
+            Un recurso educativo abierto para escuelas primarias, secundarias, universidades e investigadores, integrado al circuito de <strong>turismo cultural y patrimonial</strong> de Sierras Bayas y el Partido de Olavarría.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-pizarra-800 font-medium">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Cuadernillos pedagógicos y visitas educativas</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-serrano-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Puesta en valor sostenible del patrimonio serrano</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. PLATAFORMA NÍNIVE & MUESTRA DEL ARCHIVO (DEMO INTERACTIVA ISAD(G)) -->
+  <!-- ===================================================================== -->
+  <section id="ninive" class="py-20 lg:py-28 bg-pizarra-900 text-caliza-100 bg-dark-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado -->
+      <div class="max-w-3xl mb-12 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-oxido-400 font-semibold mb-3">
+          <span class="w-8 h-[2px] bg-oxido-500"></span>
+          <span>03 · Sistema NÍNIVE & Estándar ISAD(G)</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-caliza-50 leading-tight">
+          Explorador Interactivo del Archivo Histórico
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-caliza-300 leading-relaxed">
+          Conoce cómo <strong>NÍNIVE</strong> organiza el patrimonio de La Calera 1888 en niveles jerárquicos (<span class="text-caliza-100 font-medium">Fondo → Serie → Unidad Documental</span>) asegurando preservación profesional sin depender de conexión a internet. Selecciona una unidad para inspeccionar su ficha técnica.
+        </p>
+      </div>
+
+      <!-- Estructura Jerárquica ISAD(G) visual -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 reveal">
+        <div class="rounded-2xl bg-pizarra-800/90 border border-caliza-100/10 p-5 flex items-start gap-4">
+          <div class="px-3 py-1.5 rounded-lg bg-oxido-500/20 text-oxido-400 font-mono text-xs font-bold shrink-0">NIVEL 1</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-caliza-50">Fondo Documental</h3>
+            <p class="text-xs text-caliza-300 mt-1">AR-SB-LC1888 · Complejo Industrial La Calera 1888 (Sierras Bayas)</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-pizarra-800/90 border border-caliza-100/10 p-5 flex items-start gap-4">
+          <div class="px-3 py-1.5 rounded-lg bg-serrano-500/25 text-serrano-400 font-mono text-xs font-bold shrink-0">NIVEL 2</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-caliza-50">Series Temáticas</h3>
+            <p class="text-xs text-caliza-300 mt-1">Arquitectura Industrial · Trabajo Obrero · Fotografía · Logística Ferroviaria</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-pizarra-800/90 border border-caliza-100/10 p-5 flex items-start gap-4">
+          <div class="px-3 py-1.5 rounded-lg bg-caliza-100/15 text-caliza-100 font-mono text-xs font-bold shrink-0">NIVEL 3</div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-caliza-50">Unidades Documentales</h3>
+            <p class="text-xs text-caliza-300 mt-1">Piezas individuales catalogadas con metadatos normalizados ISAD(G)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz Simulada de NÍNIVE (Filtros + Lista + Visor de Ficha ISAD(G)) -->
+      <div class="rounded-3xl bg-caliza-100 text-pizarra-900 shadow-2xl overflow-hidden border border-caliza-300 reveal">
+        <!-- Barra superior tipo aplicación local-first -->
+        <div class="bg-pizarra-800 text-caliza-100 px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-pizarra-700">
+          <div class="flex items-center gap-3">
+            <div class="flex gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-oxido-500"></span>
+              <span class="w-3 h-3 rounded-full bg-caliza-400"></span>
+              <span class="w-3 h-3 rounded-full bg-serrano-400"></span>
+            </div>
+            <span class="font-mono text-xs sm:text-sm font-semibold tracking-wide text-caliza-200">
+              NÍNIVE v1.0 · Gestor Patrimonial Local-First
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-serrano-600/40 text-caliza-100 border border-serrano-400/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Modo Offline Activo · Base Local
+            </span>
+          </div>
+        </div>
+
+        <!-- Filtros por Serie -->
+        <div class="px-6 py-4 bg-caliza-200/70 border-b border-caliza-300 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar fichas de archivo">
+            <button onclick="filterArchive('todas')" data-filter="todas" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-caliza-400 transition-all">
+              Todas las series (4)
+            </button>
+            <button onclick="filterArchive('arquitectura')" data-filter="arquitectura" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-caliza-50 text-pizarra-800 border border-caliza-300 hover:border-pizarra-900 transition-all">
+              Arquitectura
+            </button>
+            <button onclick="filterArchive('trabajo')" data-filter="trabajo" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-caliza-50 text-pizarra-800 border border-caliza-300 hover:border-pizarra-900 transition-all">
+              Trabajo Obrero
+            </button>
+            <button onclick="filterArchive('fotografia')" data-filter="fotografia" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-caliza-50 text-pizarra-800 border border-caliza-300 hover:border-pizarra-900 transition-all">
+              Fotografía
+            </button>
+            <button onclick="filterArchive('ferrocarril')" data-filter="ferrocarril" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-caliza-50 text-pizarra-800 border border-caliza-300 hover:border-pizarra-900 transition-all">
+              Logística Ferroviaria
+            </button>
+          </div>
+          <span class="text-xs font-mono text-pizarra-700">Fondo: AR-SB-LC1888</span>
+        </div>
+
+        <!-- Contenido dividido: Selector de Unidades (Izquierda) + Ficha Técnica ISAD(G) (Derecha) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- Lista de fichas -->
+          <div id="archive-list" class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-caliza-300 divide-y divide-caliza-300 bg-caliza-50">
+            <!-- Se renderiza dinámicamente con JS -->
+          </div>
+
+          <!-- Detalle de la Ficha ISAD(G) seleccionada -->
+          <div id="archive-detail" class="lg:col-span-7 p-6 sm:p-8 lg:p-10 bg-caliza-100 flex flex-col justify-between">
+            <!-- Se renderiza dinámicamente con JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. IMPACTO, COMUNIDAD Y ALIADOS                                       -->
+  <!-- ===================================================================== -->
+  <section id="comunidad" class="py-20 lg:py-28 bg-caliza-100 bg-stone-texture border-b border-caliza-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado -->
+      <div class="max-w-3xl mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-oxido-600 font-semibold mb-3">
+          <span class="w-8 h-[2px] bg-oxido-500"></span>
+          <span>04 · Impacto, Comunidad y Articulación</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-pizarra-900 leading-tight">
+          Memoria viva construida entre vecinos, cultura e innovación
+        </h2>
+      </div>
+
+      <!-- Indicadores Numéricos Animados (Contadores) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-16 reveal" id="metrics-grid">
+        <div class="bg-caliza-50 rounded-2xl p-6 sm:p-8 border border-caliza-300 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-oxido-600 font-semibold block mb-2">Patrimonio Histórico</span>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-pizarra-900">
+            <span class="counter" data-target="1888">1888</span>
+          </div>
+          <p class="text-xs sm:text-sm text-pizarra-700 mt-2">Año fundacional de los hornos de La Calera en Sierras Bayas.</p>
+        </div>
+
+        <div class="bg-caliza-50 rounded-2xl p-6 sm:p-8 border border-caliza-300 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-serrano-600 font-semibold block mb-2">Democratización</span>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-pizarra-900">
+            <span class="counter" data-target="100">0</span>%
+          </div>
+          <p class="text-xs sm:text-sm text-pizarra-700 mt-2">Acceso abierto, educativo y comunitario para todo público.</p>
+        </div>
+
+        <div class="bg-caliza-50 rounded-2xl p-6 sm:p-8 border border-caliza-300 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-oxido-600 font-semibold block mb-2">Norma Internacional</span>
+          <div class="font-serif text-3xl sm:text-4xl lg:text-5xl font-black text-pizarra-900 tracking-tight">
+            ISAD(G)
+          </div>
+          <p class="text-xs sm:text-sm text-pizarra-700 mt-2">Catalogación archivística profesional del Consejo Internacional de Archivos.</p>
+        </div>
+
+        <div class="bg-caliza-50 rounded-2xl p-6 sm:p-8 border border-caliza-300 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-serrano-600 font-semibold block mb-2">Soberanía Digital</span>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-pizarra-900">
+            $<span class="counter" data-target="0">0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-pizarra-700 mt-2">Costos de suscripción mediante el sistema offline NÍNIVE.</p>
+        </div>
+      </div>
+
+      <!-- Cita Destacada Institucional + Ecosistema de Aliados -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- Cita Institucional -->
+        <div class="lg:col-span-7 bg-pizarra-900 text-caliza-100 rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col justify-between shadow-xl">
+          <svg class="w-14 h-14 text-oxido-500/30 mb-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+          </svg>
+          <blockquote class="font-serif text-xl sm:text-2xl lg:text-3xl font-normal italic text-caliza-50 leading-relaxed">
+            “Preservar La Calera 1888 no es mirar con nostalgia unas ruinas de piedra: es escuchar el pulso vivo de quienes moldearon estas sierras con su trabajo y poner la tecnología al servicio de la memoria de nuestro pueblo.”
+          </blockquote>
+          <div class="mt-8 pt-6 border-t border-caliza-100/15 flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <p class="font-semibold text-caliza-50">Colectivo Ecos de La Calera</p>
+              <p class="text-xs text-caliza-400">Gestión Cultural Comunitaria · Sierras Bayas, Olavarría</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-oxido-500/20 text-oxido-400 text-xs font-mono">
+              Memoria Obrera Activa
+            </span>
+          </div>
+        </div>
+
+        <!-- Red de Articulación Institucional y Comunitaria -->
+        <div class="lg:col-span-5 bg-caliza-50 rounded-3xl p-8 sm:p-10 border border-caliza-300 flex flex-col justify-between shadow-sm">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-pizarra-900 mb-3">
+              Articulación Territorial
+            </h3>
+            <p class="text-sm text-pizarra-700 leading-relaxed mb-6">
+              El proyecto tiende puentes entre el saber histórico de los vecinos de Sierras Bayas, las instituciones culturales locales y el ámbito académico y tecnológico.
+            </p>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-caliza-100 border border-caliza-200 flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-oxido-500/15 text-oxido-600 flex items-center justify-center shrink-0 font-bold text-sm">01</div>
+                <div>
+                  <h4 class="font-bold text-sm text-pizarra-900">Referentes y Comunidad Local</h4>
+                  <p class="text-xs text-pizarra-700 mt-0.5">Impulso vecinal liderado por Cecilia Alves, familias caleras y guardianes del predio histórico.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-caliza-100 border border-caliza-200 flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-serrano-500/15 text-serrano-600 flex items-center justify-center shrink-0 font-bold text-sm">02</div>
+                <div>
+                  <h4 class="font-bold text-sm text-pizarra-900">Académico e Industrias Creativas</h4>
+                  <p class="text-xs text-pizarra-700 mt-0.5">Vinculación con la Universidad Nacional de Rafaela (UNRaf), gestión cultural y diseño de herramientas digitales.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-caliza-100 border border-caliza-200 flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-pizarra-900/10 text-pizarra-900 flex items-center justify-center shrink-0 font-bold text-sm">03</div>
+                <div>
+                  <h4 class="font-bold text-sm text-pizarra-900">Instituciones de Sierras Bayas</h4>
+                  <p class="text-xs text-pizarra-700 mt-0.5">Trabajo conjunto con la Biblioteca Popular, escuelas locales y red de turismo cultural de Olavarría.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FOOTER INSTITUCIONAL & CONTACTO                                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-pizarra-950 text-caliza-200 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Banner CTA pre-footer -->
+      <div class="rounded-3xl bg-gradient-to-r from-pizarra-900 to-pizarra-800 border border-caliza-100/10 p-8 sm:p-10 mb-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-oxido-400 font-semibold">Participación y Visitas</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-caliza-50 mt-1">
+            ¿Tienes fotografías, documentos o deseas visitar La Calera 1888?
+          </h2>
+          <p class="text-sm text-caliza-300 mt-2">
+            Sumate al archivo comunitario aportando testimonios familiares o coordina un recorrido educativo y cultural por los hornos históricos.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button onclick="openContactModal()" class="px-6 py-3.5 rounded-xl bg-oxido-500 hover:bg-oxido-600 text-white font-semibold text-sm transition-all shadow-lg shadow-oxido-500/20">
+            Agendar Visita / Aportar Material
+          </button>
+        </div>
+      </div>
+
+      <!-- Columnas del Footer Institucional -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-caliza-100/10">
+        <!-- Col 1: Identidad -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-oxido-500 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 21h16M6 21V9l3-5h6l3 5v12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 21v-6a3 3 0 0 1 6 0v6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif font-bold text-lg text-caliza-50 block leading-none">Ecos de La Calera</span>
+              <span class="text-xs text-caliza-400">El pulso de la piedra y el vapor</span>
+            </div>
+          </div>
+          <p class="text-sm text-caliza-400 max-w-md leading-relaxed">
+            Archivo Histórico Digital y Centro de Interpretación Comunitario de La Calera 1888. Preservación del patrimonio industrial, la arquitectura calera y la memoria obrera en el corazón de las sierras.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-caliza-300 pt-1">
+            <svg class="w-4 h-4 text-oxido-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Sierras Bayas, Partido de Olavarría, Provincia de Buenos Aires, Argentina</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navegación -->
+        <div>
+          <h3 class="font-serif font-bold text-sm uppercase tracking-wider text-caliza-50 mb-4">Secciones</h3>
+          <ul class="space-y-2.5 text-sm text-caliza-400">
+            <li><a href="#inicio" class="hover:text-oxido-400 transition-colors">Portada Institucional</a></li>
+            <li><a href="#historia" class="hover:text-oxido-400 transition-colors">Historia de La Calera 1888</a></li>
+            <li><a href="#proyecto" class="hover:text-oxido-400 transition-colors">Ejes de Intervención</a></li>
+            <li><a href="#ninive" class="hover:text-oxido-400 transition-colors">Plataforma NÍNIVE · ISAD(G)</a></li>
+            <li><a href="#comunidad" class="hover:text-oxido-400 transition-colors">Impacto y Comunidad</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Ficha Técnica -->
+        <div>
+          <h3 class="font-serif font-bold text-sm uppercase tracking-wider text-caliza-50 mb-4">Ficha del Proyecto</h3>
+          <ul class="space-y-2.5 text-xs text-caliza-400 font-mono">
+            <li>SITIO: La Calera 1888</li>
+            <li>CÓDIGO FONDO: AR-SB-LC1888</li>
+            <li>NORMA: ISAD(G) · ICA</li>
+            <li>SISTEMA: NÍNIVE Offline</li>
+            <li>ACCESO: Público y Gratuito</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright / Créditos -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-caliza-400">
+        <p>© 2026 Proyecto «Ecos de La Calera» — Sierras Bayas, Olavarría. Todos los derechos reservados.</p>
+        <p>Presentación Web Institucional · Patrimonio Industrial y Gestión Cultural</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONTACTO / AGENDAR VISITA GUIADA                             -->
+  <!-- ===================================================================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pizarra-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-caliza-100 text-pizarra-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-caliza-300 relative animate-[fadeIn_0.25s_ease-out]">
+      <button onclick="closeContactModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 p-2 rounded-xl text-pizarra-700 hover:bg-caliza-200 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-oxido-600 font-semibold mb-2">
+        <span>Centro de Interpretación Comunitario</span>
+      </div>
+      <h3 id="modal-title" class="font-serif text-2xl font-bold text-pizarra-900">
+        Contacto y Visitas Guiadas
+      </h3>
+      <p class="text-sm text-pizarra-700 mt-1 mb-6">
+        Completa el formulario para coordinar una visita educativa/turística a La Calera 1888 o acercar material histórico al archivo NÍNIVE.
+      </p>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+        <div>
+          <label for="visitor-name" class="block text-xs font-semibold uppercase tracking-wider text-pizarra-800 mb-1.5">Nombre y Apellido / Institución</label>
+          <input id="visitor-name" type="text" required placeholder="Ej. María Gómez / Escuela N° 14" class="w-full px-4 py-3 rounded-xl bg-caliza-50 border border-caliza-300 text-sm focus:outline-none focus:border-oxido-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="visitor-email" class="block text-xs font-semibold uppercase tracking-wider text-pizarra-800 mb-1.5">Correo Electrónico</label>
+            <input id="visitor-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-caliza-50 border border-caliza-300 text-sm focus:outline-none focus:border-oxido-500" />
+          </div>
+          <div>
+            <label for="visit-type" class="block text-xs font-semibold uppercase tracking-wider text-pizarra-800 mb-1.5">Motivo de consulta</label>
+            <select id="visit-type" class="w-full px-4 py-3 rounded-xl bg-caliza-50 border border-caliza-300 text-sm focus:outline-none focus:border-oxido-500">
+              <option value="visita">Agendar Visita Guiada</option>
+              <option value="escuela">Recorrido Educativo / Escolar</option>
+              <option value="archivo">Aportar Fotos o Documentos</option>
+              <option value="investigacion">Consulta Investigadores / NÍNIVE</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="visitor-msg" class="block text-xs font-semibold uppercase tracking-wider text-pizarra-800 mb-1.5">Mensaje</label>
+          <textarea id="visitor-msg" rows="3" required placeholder="Cuéntanos fechas estimadas o detalles de tu consulta..." class="w-full px-4 py-3 rounded-xl bg-caliza-50 border border-caliza-300 text-sm focus:outline-none focus:border-oxido-500"></textarea>
+        </div>
+
+        <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-serrano-500/15 border border-serrano-500/40 text-serrano-700 text-sm font-medium"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeContactModal()" class="px-5 py-2.5 rounded-xl text-sm font-medium text-pizarra-700 hover:bg-caliza-200 transition-colors">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-pizarra-900 hover:bg-oxido-500 text-caliza-100 text-sm font-semibold transition-colors">
+            Enviar Solicitud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GUÍA DE PRESENTACIÓN EN VIVO (ATAJOS DE TECLADO)                -->
+  <!-- ===================================================================== -->
+  <div id="expo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pizarra-950/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-pizarra-900 text-caliza-100 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-caliza-100/15 relative">
+      <button onclick="closePresentationHelp()" aria-label="Cerrar guía" class="absolute top-5 right-5 p-2 rounded-xl text-caliza-400 hover:bg-pizarra-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="font-mono text-xs uppercase tracking-widest text-oxido-400">Modo Exposición en Vivo</span>
+      <h3 class="font-serif text-2xl font-bold text-caliza-50 mt-1 mb-3">
+        Navegación tipo Presentación
+      </h3>
+      <p class="text-sm text-caliza-300 mb-5 leading-relaxed">
+        Puedes presentar esta página en proyector o pantalla completa desplazándote verticalmente o usando las teclas de dirección para saltar entre bloques:
+      </p>
+
+      <div class="space-y-2.5 text-xs font-mono">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-pizarra-800 border border-caliza-100/10">
+          <span class="text-caliza-300">Siguiente bloque / diapositiva</span>
+          <kbd class="px-2.5 py-1 rounded bg-pizarra-950 text-oxido-400 border border-caliza-100/15">↓ AvPág / N</kbd>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-pizarra-800 border border-caliza-100/10">
+          <span class="text-caliza-300">Bloque anterior</span>
+          <kbd class="px-2.5 py-1 rounded bg-pizarra-950 text-oxido-400 border border-caliza-100/15">↑ RePág / P</kbd>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-pizarra-800 border border-caliza-100/10">
+          <span class="text-caliza-300">Pantalla completa navegador</span>
+          <kbd class="px-2.5 py-1 rounded bg-pizarra-950 text-oxido-400 border border-caliza-100/15">F11</kbd>
+        </div>
+      </div>
+
+      <button onclick="closePresentationHelp()" class="mt-6 w-full py-3 rounded-xl bg-oxido-500 hover:bg-oxido-600 text-white font-semibold text-sm transition-colors">
+        Entendido, continuar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: INTERACTIVIDAD, ARCHIVO NÍNIVE Y ANIMACIONES SCROLL       -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. DATOS DEL ARCHIVO HISTÓRICO (MUESTRA ISAD(G) PARA NÍNIVE)
+    const archiveRecords = [
+      {
+        id: "AR-SB-LC1888-ARQ-001",
+        serie: "arquitectura",
+        serieLabel: "Serie 01 · Arquitectura Industrial",
+        titulo: "Horno N° 1 — Estructura Troncocónica de Piedra Caliza",
+        fecha: "ca. 1888 – 1895",
+        nivel: "Unidad Documental Compuesta",
+        soporte: "Relevamiento planimétrico y registro fotográfico digital (TIFF / PDF-A)",
+        dimensiones: "Altura estimada: 11,4 m · Diámetro base: 6,2 m",
+        ubicacion: "Sector Sur, Predio La Calera 1888, Sierras Bayas",
+        descripcion: "Mampostería portante de piedra caliza local asentada en cal hidráulica, con revestimiento interno de ladrillo refractario y zunchos de hierro forjado para contener la dilatación térmica durante la calcinación continua.",
+        estado: "Preservado · En proceso de consolidación interpretativa"
+      },
+      {
+        id: "AR-SB-LC1888-TRB-014",
+        serie: "trabajo",
+        serieLabel: "Serie 02 · Trabajo Obrero y Oficios",
+        titulo: "Registro de Obreros, Picapedreros y Herramientas de Calcinación",
+        fecha: "1912 – 1938",
+        nivel: "Unidad Documental Simple",
+        soporte: "Libro manuscrito encuadernado + inventario de herramientas originales",
+        dimensiones: "148 folios · 32 x 21 cm",
+        ubicacion: "Archivo Comunitario La Calera / Colección Familias Caleras",
+        descripcion: "Nómina histórica de trabajadores inmigrantes y criollos, detalle de turnos de carga de piedra y carbón, junto con el catálogo de barretas, mazas, cribas y palas utilizadas en el descargadero de cal viva.",
+        estado: "Digitalizado en alta resolución · Catalogado bajo ISAD(G)"
+      },
+      {
+        id: "AR-SB-LC1888-FOT-042",
+        serie: "fotografia",
+        serieLabel: "Serie 03 · Memoria Visual y Fotografía",
+        titulo: "Fotografía Histórica de las Canteras y Cuadrilla en Frente de Corte",
+        fecha: "ca. 1924",
+        nivel: "Unidad Documental Simple",
+        soporte: "Copia gelatina de plata sobre papel (Digitalización 1200 DPI)",
+        dimensiones: "18 x 24 cm",
+        ubicacion: "Fondo Vecinal Sierras Bayas · Donación Familia Calera",
+        descripcion: "Vista panorámica del frente de extracción de piedra caliza en Sierras Bayas. Se observa a la cuadrilla de picapedreros junto a las vagonetas volcadoras antes del traslado hacia la boca superior de los hornos.",
+        estado: "Restauración digital preventiva completada"
+      },
+      {
+        id: "AR-SB-LC1888-FER-008",
+        serie: "ferrocarril",
+        serieLabel: "Serie 04 · Logística y Ramal Ferroviario",
+        titulo: "Planos de Carga Ferroviaria y Desvío Decauville",
+        fecha: "1908",
+        nivel: "Unidad Documental Simple",
+        soporte: "Copia heliográfica sobre tela técnica",
+        dimensiones: "65 x 92 cm",
+        ubicacion: "Archivo Histórico La Calera 1888",
+        descripcion: "Esquema técnico del trazado de trocha angosta que conectaba los descargaderos de los hornos con el desvío del Ferrocarril Sud, permitiendo el despacho de cal en bolsas y a granel hacia Buenos Aires.",
+        estado: "Conservación plana en carpeta libre de ácido"
+      }
+    ];
+
+    let currentFilter = 'todas';
+    let selectedRecordId = archiveRecords[0].id;
+
+    // Renderizar lista y detalle del explorador NÍNIVE
+    function renderArchive() {
+      const listContainer = document.getElementById('archive-list');
+      const detailContainer = document.getElementById('archive-detail');
+
+      const filtered = currentFilter === 'todas'
+        ? archiveRecords
+        : archiveRecords.filter(r => r.serie === currentFilter);
+
+      if (!filtered.some(r => r.id === selectedRecordId) && filtered.length > 0) {
+        selectedRecordId = filtered[0].id;
+      }
+
+      listContainer.innerHTML = filtered.map(item => {
+        const isSelected = item.id === selectedRecordId;
+        return `
+          <button
+            onclick="selectArchiveRecord('${item.id}')"
+            class="w-full text-left p-5 transition-all flex items-start justify-between gap-3 focus:outline-none ${
+              isSelected
+                ? 'bg-caliza-100 border-l-4 border-l-oxido-500 shadow-inner'
+                : 'hover:bg-caliza-100/60 border-l-4 border-l-transparent'
+            }"
+          >
+            <div>
+              <span class="font-mono text-[11px] font-semibold ${isSelected ? 'text-oxido-600' : 'text-pizarra-700'} block">
+                ${item.id}
+              </span>
+              <h4 class="font-serif font-bold text-base text-pizarra-900 mt-1 leading-snug">
+                ${item.titulo}
+              </h4>
+              <span class="inline-block mt-2 text-xs text-pizarra-700 bg-caliza-200/80 px-2.5 py-0.5 rounded">
+                ${item.fecha} · ${item.serieLabel.split('·')[1].trim()}
+              </span>
+            </div>
+            <svg class="w-5 h-5 shrink-0 mt-1 transition-transform ${isSelected ? 'text-oxido-500 translate-x-0.5' : 'text-caliza-400'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        `;
+      }).join('');
+
+      const activeRecord = archiveRecords.find(r => r.id === selectedRecordId) || filtered[0];
+      if (!activeRecord) return;
+
+      detailContainer.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-caliza-300">
+            <span class="px-3 py-1 rounded-md bg-pizarra-900 text-caliza-100 font-mono text-xs font-semibold">
+              ${activeRecord.id}
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-serrano-600">
+              ${activeRecord.serieLabel}
+            </span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pizarra-900 mt-5 leading-tight">
+            ${activeRecord.titulo}
+          </h3>
+
+          <p class="mt-4 text-sm sm:text-base text-pizarra-800 leading-relaxed">
+            ${activeRecord.descripcion}
+          </p>
+
+          <!-- Tabla de Campos Normalizados ISAD(G) -->
+          <div class="mt-6 rounded-2xl bg-caliza-50 border border-caliza-300 divide-y divide-caliza-200 text-xs sm:text-sm">
+            <div class="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono font-semibold text-pizarra-700">3.1.3 Fecha(s):</span>
+              <span class="sm:col-span-2 text-pizarra-900 font-medium">${activeRecord.fecha}</span>
+            </div>
+            <div class="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono font-semibold text-pizarra-700">3.1.4 Nivel de descripción:</span>
+              <span class="sm:col-span-2 text-pizarra-900">${activeRecord.nivel}</span>
+            </div>
+            <div class="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono font-semibold text-pizarra-700">3.1.5 Volumen y soporte:</span>
+              <span class="sm:col-span-2 text-pizarra-900">${activeRecord.soporte} (${activeRecord.dimensiones})</span>
+            </div>
+            <div class="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono font-semibold text-pizarra-700">3.2.1 Institución / Sitio:</span>
+              <span class="sm:col-span-2 text-pizarra-900">${activeRecord.ubicacion}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-caliza-300 flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 text-xs font-medium text-serrano-700">
+            <span class="w-2 h-2 rounded-full bg-serrano-500"></span>
+            ${activeRecord.estado}
+          </span>
+          <button onclick="copyReferenceCode('${activeRecord.id}', this)" class="px-3.5 py-2 rounded-lg bg-caliza-200 hover:bg-pizarra-900 hover:text-caliza-100 text-pizarra-900 font-mono text-xs font-semibold transition-colors">
+            Copiar Código ISAD(G)
+          </button>
+        </div>
+      `;
+    }
+
+    function filterArchive(category) {
+      currentFilter = category;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('active');
+          btn.classList.remove('bg-caliza-50', 'text-pizarra-800');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('bg-caliza-50', 'text-pizarra-800');
+        }
+      });
+      renderArchive();
+    }
+
+    function selectArchiveRecord(id) {
+      selectedRecordId = id;
+      renderArchive();
+    }
+
+    function copyReferenceCode(code, btnElement) {
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const originalText = btnElement.textContent;
+      btnElement.textContent = '¡Código Copiado!';
+      setTimeout(() => {
+        btnElement.textContent = originalText;
+      }, 1800);
+    }
+
+    // 2. MENÚ MÓVIL
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 3. BARRA DE PROGRESO DE LECTURA Y ENLACES ACTIVOS AL HACER SCROLL
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const progressBar = document.getElementById('scroll-progress');
+
+    window.addEventListener('scroll', () => {
+      // Progreso superior
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${scrollPercent}%`;
+
+      // Sección activa
+      let currentSectionId = 'inicio';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 140;
+        if (scrollTop >= top) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+
+      // Paralaje sutil en tarjeta del Hero
+      const heroParallax = document.getElementById('hero-parallax');
+      if (heroParallax && scrollTop < 800) {
+        heroParallax.style.transform = `translateY(${scrollTop * 0.05}px)`;
+      }
+    }, { passive: true });
+
+    // 4. ANIMACIONES DE APARICIÓN (INTERSECTION OBSERVER) Y CONTADORES
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Animación de contadores numéricos
+    let countersStarted = false;
+    const metricsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.counter').forEach(counter => {
+            const target = parseInt(counter.dataset.target, 10);
+            if (target === 0) {
+              counter.textContent = '0';
+              return;
+            }
+            const duration = 1400;
+            const startVal = target === 1888 ? 1800 : 0;
+            const startTime = performance.now();
+
+            function updateCounter(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const easeOut = 1 - Math.pow(1 - progress, 3);
+              const current = Math.round(startVal + (target - startVal) * easeOut);
+              counter.textContent = current;
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              }
+            }
+            requestAnimationFrame(updateCounter);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+
+    const metricsGrid = document.getElementById('metrics-grid');
+    if (metricsGrid) metricsObserver.observe(metricsGrid);
+
+    // 5. MODALES DE CONTACTO Y GUÍA DE PRESENTACIÓN
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('visitor-name').value;
+      const feedback = document.getElementById('form-feedback');
+      feedback.textContent = `¡Gracias, ${name}! Tu solicitud ha sido registrada para el equipo de Ecos de La Calera (Sierras Bayas).`;
+      feedback.classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('contact-form').reset();
+        feedback.classList.add('hidden');
+        closeContactModal();
+      }, 2600);
+    }
+
+    function openPresentationHelp() {
+      const modal = document.getElementById('expo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePresentationHelp() {
+      const modal = document.getElementById('expo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Navegación por teclado entre secciones (ideal para exponer como presentación)
+    const sectionOrder = ['inicio', 'historia', 'proyecto', 'ninive', 'comunidad'];
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'Escape') {
+        closeContactModal();
+        closePresentationHelp();
+      }
+
+      if (e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') {
+        const scrollPos = window.scrollY + 160;
+        let idx = 0;
+        sectionOrder.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && scrollPos >= el.offsetTop) idx = i;
+        });
+
+        const nextIdx = (e.key === 'n' || e.key === 'N')
+          ? Math.min(idx + 1, sectionOrder.length - 1)
+          : Math.max(idx - 1, 0);
+
+        const targetEl = document.getElementById(sectionOrder[nextIdx]);
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Inicializar archivo al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArchive();
+    });
+  </script>
+</body>
+</html>
